@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-135129-F3B7-FourCycleStarRamseyEqualConsecutiveValuesHaveZeroDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e",
+      "source": {
+        "revision": "d813520a4e4c229653e9a8bce89644596ae1862c",
+        "path": "README.md",
+        "sha256": "8bd50d13fe053e31a35f70cbae405c6e9b76e20739b980f6cd2e85a521c0d7cc",
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Section 4, p. 89, the density clause following the question about infinitely many equal consecutive values.\n第 4 节第 89 页，在询问无穷多次相等之后提出的零密度问题。",
+        "prior_credit": "The five authors ask for a zero-density conclusion alongside the infinitude question. Chen proved a uniform bound of two on consecutive increments. Boza’s 2026 revision gives additional exact values and general bounds.\n\n五位作者在提出无穷多次相等的问题时也询问其密度是否为零。陈冠涛证明相邻增量至多为二，Boza 的 2026 年修订稿补充若干精确值和一般界。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the set of positive indices $n$ with $f(n+1)=f(n)$ have natural density zero? Equivalently, does\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
+          "title": "Zero density of equal consecutive four-cycle versus star Ramsey numbers",
+          "value": "The target fixes the normalization of the count of equality indices and quantifies over all sufficiently large cutoffs. It can be settled independently of whether there are infinitely many equality indices."
+        },
+        "zh": {
+          "statement": "满足 $f(n+1)=f(n)$ 的正整数下标集合是否具有自然密度零？等价地，是否有\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
+          "title": "四圈对星图的相邻 Ramsey 数相等位置的零密度问题",
+          "value": "该目标固定相等位置的计数及归一化方式，量化所有充分大的截点。无论相等位置是否有无穷多个，均可独立判断其自然密度是否为零。"
+        }
+      }
+    }
+  }
 }
