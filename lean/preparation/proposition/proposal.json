@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the set of positive indices $n$ with $f(n+1)=f(n)$ have natural density zero?",
+      "id": "en-equality-indices",
+      "lean_fragment": "(Finset.range N).filter (fun n =>\n        0 < n ∧ fourCycleStarRamsey (n + 1) = fourCycleStarRamsey n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
+      "id": "en-zh-density-limit",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ M : ℕ, 0 < M ∧\n    ∀ N : ℕ, M ≤ N →\n      (((Finset.range N).filter (fun n =>\n        0 < n ∧ fourCycleStarRamsey (n + 1) = fourCycleStarRamsey n)).card : ℝ) /\n        (N : ℝ) < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C_4$ be the cycle on four vertices and let $S_n=K_{1,n}$ be the star with $n$ leaves and $n+1$ vertices.",
+      "id": "en-cycle-and-star",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f(n)=R(C_4,S_n)$ for the least $N$ such that every red–blue edge coloring of the complete graph $K_N$ contains a red copy of $C_4$ or a blue copy of $S_n$.",
+      "id": "en-ramsey-minimum",
+      "lean_fragment": "sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are ordinary subgraphs, so a red four-cycle may have red chords.",
+      "id": "en-subgraph-copies",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $f(n+1)=f(n)$ 的正整数下标集合是否具有自然密度零？",
+      "id": "zh-equality-indices",
+      "lean_fragment": "(Finset.range N).filter (fun n =>\n        0 < n ∧ fourCycleStarRamsey (n + 1) = fourCycleStarRamsey n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $C_4$ 为四个顶点组成的圈，$S_n=K_{1,n}$ 为有 $n$ 个叶子、共 $n+1$ 个顶点的星图。",
+      "id": "zh-cycle-and-star",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "记 $f(n)=R(C_4,S_n)$ 为满足以下条件的最小整数 $N$。",
+      "id": "zh-ramsey-minimum",
+      "lean_fragment": "sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "完全图 $K_N$ 的任意红蓝边染色都含有红色的 $C_4$ 或蓝色的 $S_n$。",
+      "id": "zh-two-colorings",
+      "lean_fragment": "∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这里的副本是普通子图，红色四圈可以有红色的弦。",
+      "id": "zh-subgraph-copies",
+      "lean_fragment": "SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69bfe8b7295c8989ea344a10e048076dc8331dea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement fixes the star by its leaf count and asks whether the proportion of positive equality indices tends to zero over natural cutoffs.",
+      "credit": "S. A. Burr, Paul Erdős, R. J. Faudree, C. C. Rousseau and R. H. Schelp posed the density question in the last paragraph of §4, printed page 89, in 1989. Guantao Chen proved the adjacent-increment bound for positive indices in 1997. Luis Boza’s revision of 12 June 2026 gives further exact values and bounds.",
+      "motivation": "The paper asks how frequently consecutive four-cycle–star Ramsey numbers coincide. An infinite set of equality indices can still have zero natural density.",
+      "statement": "Does the set of positive indices $n$ with $f(n+1)=f(n)$ have natural density zero? Equivalently, does\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
+      "title": "Zero density of equal consecutive four-cycle versus star Ramsey numbers"
+    },
+    "zh": {
+      "contribution": "冻结命题以叶子数标定星图，要求在所有充分大的自然数截点下，正整数相等下标所占比例趋于零。",
+      "credit": "Burr、Erdős、Faudree、Rousseau 和 Schelp 在 1989 年印本第 89 页第 4 节末段提出零密度问题。陈冠涛于 1997 年证明正整数下标的相邻增量上界。Luis Boza 的 2026 年 6 月 12 日修订版给出更多精确值和界。",
+      "motivation": "原文问四圈对星图的相邻 Ramsey 数多久会相等。相等位置即使有无穷多个，也可能具有自然密度零。",
+      "statement": "满足 $f(n+1)=f(n)$ 的正整数下标集合是否具有自然密度零？等价地，是否有\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
+      "title": "四圈对星图的相邻 Ramsey 数相等位置的零密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-135129-F3B7-FourCycleStarRamseyEqualConsecutiveValuesHaveZeroDensity",
+  "review_scope": {
+    "boundary_cases": "滤去 n=0，N=0 在所有量化尾段之外。N=1 的计数为零。包含或排除 N 最多改变一个计数，归一化后趋零。",
+    "correspondence": {
+      "conclusion": "相等下标计数除以 N 最终小于任意正实 ε。商非负，等价于极限为零。",
+      "correspondence": "中英题面的等值式、图参数和极限一致。Finset.range 加正性过滤给出 1≤n<N，实数除法与显示公式一致。",
+      "definitions": "f(n) 是四圈对 n 叶星图的最小 Ramsey 阶。简单图和补图编码红蓝边，IsContained 表示普通子图。",
+      "hypotheses": "下标只取正 n。每个正实 ε 使用一个正的自然数截点 M，再检查所有 N≥M。",
+      "reviewer": "site-review-R0mcT6zccBI-PLdKEoyJk11v9kiBk-S9wil0XStkWSw",
+      "scope": "冻结命题覆盖零密度子问。原作者同句另问是否相等无穷多次、相邻增量是否至多二。陈冠涛的定理覆盖正 n 的后一子问。",
+      "source_statement": "1989 年印本第 89 页第 4 节末段原问句为 “Is it true that f(n + 1) = f(n) holds i.o. but that the density of these n is 0 and is it true that f(n + 1) ≤ f(n) + 2 for all n?” 本题取其零密度分句。 https://users.renyi.hu/~p_erdos/1989-32.pdf#page=11"
+    },
+    "dependencies": "冻结 Lean 仅导入 Mathlib。固定 Ramsey.lean 用于核对图论编码，陈氏定理用于核对相邻增量的出处和范围。",
+    "domains": "n、N、M 均为自然数，计数只取正 n，ε 和计数比例属于实数。Fin N 枚举完全图的 N 个顶点。",
+    "nonvacuity": "对每个 n，固定候选证明 Ramsey 集合包含 2n+2。原刊第 80 页给出真实等值位置 n=1。每个截点 M 之后有无界多个 N。",
+    "preparer": "site-publication-69bfe8b7295c8989ea344a10e048076dc8331dea",
+    "reviewer": "site-review-R0mcT6zccBI-PLdKEoyJk11v9kiBk-S9wil0XStkWSw",
+    "source_sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09",
+    "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. A. Burr",
+      "Paul Erdős",
+      "R. J. Faudree",
+      "C. C. Rousseau",
+      "R. H. Schelp"
+    ],
+    "locator": "Section 4, p. 89, the density clause following the question about infinitely many equal consecutive values.\n第 4 节第 89 页，在询问无穷多次相等之后提出的零密度问题。",
+    "path": "README.md",
+    "prior_credit": "The five authors ask for a zero-density conclusion alongside the infinitude question. Chen proved a uniform bound of two on consecutive increments. Boza’s 2026 revision gives additional exact values and general bounds.\n\n五位作者在提出无穷多次相等的问题时也询问其密度是否为零。陈冠涛证明相邻增量至多为二，Boza 的 2026 年修订稿补充若干精确值和一般界。",
+    "revision": "69bfe8b7295c8989ea344a10e048076dc8331dea",
+    "sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09"
+  },
+  "source_digest": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09",
+  "sources": {
+    "README.md": {
+      "sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def fourCycleStarRamsey (n : ℕ) : ℕ :=\n  sInf {N : ℕ | ∀ G : SimpleGraph (Fin N),\n    SimpleGraph.IsContained (SimpleGraph.cycleGraph 4) G ∨\n      SimpleGraph.IsContained (completeBipartiteGraph (Fin 1) (Fin n)) Gᶜ}\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, 0 < M ∧\n    ∀ N : ℕ, M ≤ N →\n      (((Finset.range N).filter (fun n =>\n        0 < n ∧ fourCycleStarRamsey (n + 1) = fourCycleStarRamsey n)).card : ℝ) /\n        (N : ℝ) < ε\n",
+    "state": "preparing",
+    "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e"
+  },
+  "target_id": "proposition"
+}

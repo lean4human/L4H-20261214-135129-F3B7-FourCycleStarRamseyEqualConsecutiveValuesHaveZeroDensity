@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero and the upper endpoint N are excluded. Index one is eligible at each cutoff N≥2.",
+      "clause": "en-equality-indices",
+      "conclusion": "The set that enters the zero-density condition consists exactly of the positive indices with equal consecutive values.",
+      "definitions": "The equality predicate compares the same Ramsey function at n and its immediate successor n+1.",
+      "dependencies": "Finset.range supplies the bound n<N. The function used in both sides is the same frozen fourCycleStarRamsey.",
+      "hypotheses": "Membership requires n>0 and equal natural values. The statement has no hypothesis on the frequency of equality.",
+      "nonvacuity": "The published table on printed page 80 gives f(1)=f(2)=4, so this filter has an actual member whenever N≥2.",
+      "quantifiers": "Each natural cutoff N is tested over all indices below N. The enclosing tail condition tests every N≥M.",
+      "scope_and_credit": "The five 1989 authors asked this density question. Whether equality happens infinitely often is a separate clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 has count zero. Replacing n<N by n≤N changes the quotient by at most 1/N, which tends to zero.",
+      "clause": "en-zh-density-limit",
+      "conclusion": "For nonnegative ratios, an eventual strict upper bound by every positive ε is equivalent to convergence to real zero.",
+      "definitions": "The numerator counts the finite filtered set and is cast to the reals. The denominator is the real cast of N.",
+      "dependencies": "The equivalence uses nonnegativity of finite cardinality and the usual real ε definition of sequence convergence.",
+      "hypotheses": "M>0 and N≥M make the denominator positive. The real ratios are nonnegative because the counts are nonnegative.",
+      "nonvacuity": "Every M has an unbounded tail of eligible N, and the definition tests its entire tail.",
+      "quantifiers": "For every positive real tolerance the target chooses a positive natural cutoff and tests every natural N at or beyond it.",
+      "scope_and_credit": "The formula appears word for word in both frozen languages and expands the density clause on printed page 89.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The star at n=1 is an edge on two vertices. The definition at n=0 gives one vertex, and the count excludes that index.",
+      "clause": "en-cycle-and-star",
+      "conclusion": "The left disjunct asks for this cycle in red. The right disjunct asks for the corresponding n-leaf star in blue.",
+      "definitions": "cycleGraph 4 is the four-cycle. The complete bipartite graph on Fin 1 and Fin n has one center and n leaves.",
+      "dependencies": "Mathlib supplies the graph constructors. The pinned formal candidate uses precisely the same graph arguments.",
+      "hypotheses": "The graphs are undirected and simple. Injective containment keeps the cycle vertices and the star leaves distinct.",
+      "nonvacuity": "All-red K₄ and all-blue K_{n+1} exhibit the respective copies, with the required counts of vertices.",
+      "quantifiers": "Each n supplies one star, while the cycle remains fixed at four vertices for every host order N.",
+      "scope_and_credit": "The 1989 authors use C₄ and K_{1,n}. The frozen notation S_n keeps the paper’s leaf-count parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 contains no vertices, so neither a cycle nor a star with a center can embed. The least successful order is positive.",
+      "clause": "en-ramsey-minimum",
+      "conclusion": "A successful order exists, so sInf on naturals gives the least successful order, matching the Ramsey convention.",
+      "definitions": "A simple graph on Fin N stores all red pairs and its complement stores every other pair of distinct vertices.",
+      "dependencies": "Substituting the two graph arguments into the pinned Ramsey.lean definition yields the same predicate and infimum.",
+      "hypotheses": "Every coloring must give at least one of the two required subgraphs. One coloring may exhibit both copies.",
+      "nonvacuity": "The pinned candidate shows 2n+2 belongs to the same Ramsey set by counting red common neighbors when no blue star exists.",
+      "quantifiers": "For each n the infimum ranges over natural orders, and each candidate N must pass every red–blue coloring of K_N.",
+      "scope_and_credit": "The two-color minimum is defined on printed pages 79–80 and the paper introduces f(n) in §4 on printed page 88.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All-red K₄ has a red four-cycle with both diagonals red. Fewer than four vertices cannot host that cycle.",
+      "clause": "en-subgraph-copies",
+      "conclusion": "A four-cycle can have red chords in the host, and a blue star can have additional edges between its leaves.",
+      "definitions": "IsContained requires an injective graph homomorphism, which transports adjacency for each required edge.",
+      "dependencies": "The pinned candidate explicitly builds the graph homomorphism and proves injectivity, matching Mathlib IsContained.",
+      "hypotheses": "Only edges of the source graph impose color requirements. The image of a nonedge may be adjacent.",
+      "nonvacuity": "The pinned cycle lemma constructs an occurrence from two distinct common neighbors and imposes no chord restrictions.",
+      "quantifiers": "Each graph occurrence is witnessed by an injective vertex map of the specified cycle or the specified star.",
+      "scope_and_credit": "Printed pages 79–80 refer to monochromatic copies. The frozen clarification keeps the ordinary subgraph convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 不计入，n=1 在 N≥2 时是候选，n=N 始终在当前截点之外。",
+      "clause": "zh-equality-indices",
+      "conclusion": "闭合命题要求这一等值下标集合的计数比例最终小于任意给定的正数。",
+      "definitions": "过滤谓词比较同一个 Ramsey 函数在 n 与 n+1 上的两个自然数值。",
+      "dependencies": "Lean 用 Finset.range 产生严格上界，并用冻结的 Ramsey 函数计算相邻值。",
+      "hypotheses": "入集要求 0<n 和两个 Ramsey 数相等，极限问题没有预设相等位置的个数。",
+      "nonvacuity": "印本第 80 页的表给出 f(1)=f(2)=4，所以等值位置 n=1 真实存在。",
+      "quantifiers": "每个自然数截点枚举该截点以下的所有自然数，过滤出题面规定的正下标。",
+      "scope_and_credit": "五位作者在印本第 89 页同一句提出零密度和无穷性，冻结目标对应零密度分句。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 时星有两个顶点。比较 f(n+1) 时，星的叶子数和总顶点数都增加一。",
+      "clause": "zh-cycle-and-star",
+      "conclusion": "左支检查红图中的四圈，右支检查蓝图中的 n 叶星。下标 n 记录叶子数。",
+      "definitions": "cycleGraph 4 是四顶点的圈。完全二部图的两部基数为一和 n，给出中心和 n 个叶子。",
+      "dependencies": "Mathlib 提供两种图的定义，固定形式候选也将这两个构造作为 Ramsey 参数。",
+      "hypotheses": "副本要求顶点映射是单射，并保留指定颜色的边。星的各叶子与中心互异。",
+      "nonvacuity": "全红 K₄ 给出四圈的实例，全蓝 K_{n+1} 给出 n 叶星的实例。",
+      "quantifiers": "每个自然数 n 确定一个星图。四圈的顶点数固定，不随 n 或宿主阶改变。",
+      "scope_and_credit": "印本第 80 页使用 K_{1,m} 说明星的参数，第四节用 n 表示这一叶子数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "候选阶可从零开始，空图没有圈顶点或星中心，因此阶为零时条件不成立。",
+      "clause": "zh-ramsey-minimum",
+      "conclusion": "非空自然数集合的下确界是其中最小元素，因此也能达到且满足染色性质。",
+      "definitions": "fourCycleStarRamsey 对满足染色性质的自然数阶集合取 sInf。",
+      "dependencies": "自然数最小元性质和候选第 111 至 142 行的有限见证给出最小阶语义。",
+      "hypotheses": "自然数阶的成功集合非空，固定候选的 ramseySet_nonempty 提供所需见证。",
+      "nonvacuity": "固定候选证明 2n+2 足够。没有蓝星时，红图中的两点有至少两个共同邻居。",
+      "quantifiers": "对每个 n 在自然数阶 N 上取最小值。在选择每个 N 时检查该阶的全部染色。",
+      "scope_and_credit": "最小阶来自原刊开头的 Ramsey 数定义，增量上界属于第四节的另一子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全红与全蓝均允许，分别由全图和空图表示。补图继承相同的顶点集。",
+      "clause": "zh-two-colorings",
+      "conclusion": "每种颜色分配至少出现红四圈或蓝色星图，逻辑析取也允许两者同时出现。",
+      "definitions": "图 G 将邻接对染红，蓝边正是 Gᶜ 中的邻接对。二色覆盖完全图的每条边。",
+      "dependencies": "Mathlib 提供补图邻接。固定 Ramsey.lean 第 18 至 23 行写出同一双色编码。",
+      "hypotheses": "完全图的边是无序的不同顶点对。顶点与自身不形成补图中的边。",
+      "nonvacuity": "例如 K₄ 在有蓝边时含蓝色 S₁，在没有蓝边时含红四圈。",
+      "quantifiers": "固定阶 N 后，∀ G 检查 Fin N 上每个简单图，对应完全图全部红蓝分配。",
+      "scope_and_credit": "原刊第 79 至 80 页跨页给出双色完全图条件，中文句子保留每种染色的全称量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "全红 K₄ 提供两条弦均红的边界例，三个顶点无从容纳四圈单射。",
+      "clause": "zh-subgraph-copies",
+      "conclusion": "带一条或两条红弦的四圈合格。蓝星副本的叶子之间也可以有蓝边。",
+      "definitions": "IsContained 的见证是单射图同态。它要求保边，允许小图的非边映成宿主边。",
+      "dependencies": "Mathlib 的邻接关系和单射图同态解释此处的普通子图含义。",
+      "hypotheses": "四个不同顶点和四条红圈边满足要求，对角边的颜色没有额外限制。",
+      "nonvacuity": "固定候选用两个不同的共同邻居构造四圈，展示 IsContained 的实际证据。",
+      "quantifiers": "每个副本存在一个单射，将小图的每条边映到宿主图对应颜色的边上。",
+      "scope_and_credit": "此句明确原刊所用的普通副本约定，中英两版都保留四圈和星图的范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eef06adb400b4787599865fc50b24ae78c5c064c25c147a0d9076cb2efbf0d37",
+  "repository": "lean4human/L4H-20261214-135129-F3B7-FourCycleStarRamseyEqualConsecutiveValuesHaveZeroDensity",
+  "reviewer_operation": "site-review-R0mcT6zccBI-PLdKEoyJk11v9kiBk-S9wil0XStkWSw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 79 至 80 页定义二色完全图和最小阶，印本第 88 页第 4 节给出 f(n)=r(C₄,K_{1,n})，印本第 89 页首段完整给出三项提问。冻结中英题面明确正下标和零极限，Lean 完整绑定各量词并计算同一比值。改用含端点的前缀只产生至多 1/N 的误差。陈冠涛的正 n 增量上界和 Boza 的有限严格增长范围是背景。 https://users.renyi.hu/~p_erdos/1989-32.pdf#page=11",
+  "source_digest": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09",
+  "target_id": "proposition"
+}
