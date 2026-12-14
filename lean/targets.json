@@ -12,22 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e",
-      "source": {
-        "revision": "69bfe8b7295c8989ea344a10e048076dc8331dea",
-        "path": "README.md",
-        "sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09",
-        "authors": [
-          "S. A. Burr",
-          "Paul Erdős",
-          "R. J. Faudree",
-          "C. C. Rousseau",
-          "R. H. Schelp"
-        ],
-        "locator": "Section 4, p. 89, the density clause following the question about infinitely many equal consecutive values.\n第 4 节第 89 页，在询问无穷多次相等之后提出的零密度问题。",
-        "prior_credit": "The five authors ask for a zero-density conclusion alongside the infinitude question. Chen proved a uniform bound of two on consecutive increments. Boza’s 2026 revision gives additional exact values and general bounds.\n\n五位作者在提出无穷多次相等的问题时也询问其密度是否为零。陈冠涛证明相邻增量至多为二，Boza 的 2026 年修订稿补充若干精确值和一般界。"
-      },
       "reading": {
         "en": {
           "statement": "Does the set of positive indices $n$ with $f(n+1)=f(n)$ have natural density zero? Equivalently, does\n\n$$\\lim_{N\\to\\infty}\\frac{\\#\\{n:1\\le n<N,\\ f(n+1)=f(n)\\}}{N}=0?$$",
@@ -39,7 +23,47 @@
           "title": "四圈对星图的相邻 Ramsey 数相等位置的零密度问题",
           "value": "该目标固定相等位置的计数及归一化方式，量化所有充分大的截点。无论相等位置是否有无穷多个，均可独立判断其自然密度是否为零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "滤去 n=0，N=0 在所有量化尾段之外。N=1 的计数为零。包含或排除 N 最多改变一个计数，归一化后趋零。",
+        "correspondence": {
+          "conclusion": "相等下标计数除以 N 最终小于任意正实 ε。商非负，等价于极限为零。",
+          "correspondence": "中英题面的等值式、图参数和极限一致。Finset.range 加正性过滤给出 1≤n<N，实数除法与显示公式一致。",
+          "definitions": "f(n) 是四圈对 n 叶星图的最小 Ramsey 阶。简单图和补图编码红蓝边，IsContained 表示普通子图。",
+          "hypotheses": "下标只取正 n。每个正实 ε 使用一个正的自然数截点 M，再检查所有 N≥M。",
+          "reviewer": "site-review-R0mcT6zccBI-PLdKEoyJk11v9kiBk-S9wil0XStkWSw",
+          "scope": "冻结命题覆盖零密度子问。原作者同句另问是否相等无穷多次、相邻增量是否至多二。陈冠涛的定理覆盖正 n 的后一子问。",
+          "source_statement": "1989 年印本第 89 页第 4 节末段原问句为 “Is it true that f(n + 1) = f(n) holds i.o. but that the density of these n is 0 and is it true that f(n + 1) ≤ f(n) + 2 for all n?” 本题取其零密度分句。 https://users.renyi.hu/~p_erdos/1989-32.pdf#page=11"
+        },
+        "dependencies": "冻结 Lean 仅导入 Mathlib。固定 Ramsey.lean 用于核对图论编码，陈氏定理用于核对相邻增量的出处和范围。",
+        "domains": "n、N、M 均为自然数，计数只取正 n，ε 和计数比例属于实数。Fin N 枚举完全图的 N 个顶点。",
+        "evidence": {
+          "audit_sha256": "f4a664a9a3cb4df454dd3ebee2a12c2cd4328884bb8b47f611331e31ac3127fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eef06adb400b4787599865fc50b24ae78c5c064c25c147a0d9076cb2efbf0d37"
+        },
+        "nonvacuity": "对每个 n，固定候选证明 Ramsey 集合包含 2n+2。原刊第 80 页给出真实等值位置 n=1。每个截点 M 之后有无界多个 N。",
+        "preparer": "site-publication-69bfe8b7295c8989ea344a10e048076dc8331dea",
+        "reviewer": "site-review-R0mcT6zccBI-PLdKEoyJk11v9kiBk-S9wil0XStkWSw",
+        "source_sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09",
+        "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e"
+      },
+      "source": {
+        "authors": [
+          "S. A. Burr",
+          "Paul Erdős",
+          "R. J. Faudree",
+          "C. C. Rousseau",
+          "R. H. Schelp"
+        ],
+        "locator": "Section 4, p. 89, the density clause following the question about infinitely many equal consecutive values.\n第 4 节第 89 页，在询问无穷多次相等之后提出的零密度问题。",
+        "path": "README.md",
+        "prior_credit": "The five authors ask for a zero-density conclusion alongside the infinitude question. Chen proved a uniform bound of two on consecutive increments. Boza’s 2026 revision gives additional exact values and general bounds.\n\n五位作者在提出无穷多次相等的问题时也询问其密度是否为零。陈冠涛证明相邻增量至多为二，Boza 的 2026 年修订稿补充若干精确值和一般界。",
+        "revision": "69bfe8b7295c8989ea344a10e048076dc8331dea",
+        "sha256": "ab10b057223eacdbc2aab6b885611f04530e547915c748766fe080dc175c4e09"
+      },
+      "state": "ready",
+      "target_digest": "ea9987db309c78499205635ec589a05f055dc46945ea0daf139010c63bcc717e"
     }
   }
 }
